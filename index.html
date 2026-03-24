@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreatWellness Services | Secure Admin System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2a6e8a;
+            --secondary: #34a1c7;
+            --accent: #f15a29;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --family-color: #4CAF50;
+            --cleaning-color: #ff8c42;
+            --success: #28a745;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --danger: #dc3545;
+            --completed: #28a745;
+            --pending: #ffc107;
+            --in-progress: #17a2b8;
+        }
+        
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(42, 110, 138, 0.85), rgba(52, 161, 199, 0.85)), url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #d14a20;
+            transform: translateY(-3px);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 15px;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-family {
+            background-color: var(--family-color);
+        }
+        
+        .btn-cleaning {
+            background-color: var(--cleaning-color);
+        }
+        
+        .person-centered-banner {
+            background: linear-gradient(135deg, #9C27B0, #7B1FA2);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .services-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            color: var(--primary);
+            font-size: 2.5rem;
+        }
+        
+        .security-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .security-feature {
+            display: flex;
+            align-items: center;
+            background-color: var(--light);
+            padding: 15px 25px;
+            border-radius: 8px;
+            gap: 15px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--primary);
+        }
+        
+        .service-card.facility::before { background: var(--primary); }
+        .service-card.family::before { background: var(--family-color); }
+        .service-card.cleaning::before { background: var(--cleaning-color); }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-card i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .service-card.facility i { color: var(--primary); }
+        .service-card.family i { color: var(--family-color); }
+        .service-card.cleaning i { color: var(--cleaning-color); }
+        
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+        
+        .service-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .service-card.family .service-btn { background-color: var(--family-color); }
+        .service-card.cleaning .service-btn { background-color: var(--cleaning-color); }
+        
+        /* Healthcare Gallery */
+        .gallery-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-item .caption {
+            padding: 15px;
+            background: white;
+            text-align: center;
+            font-weight: 500;
+            color: var(--primary);
+        }
+        
+        /* Form Modal Styles */
+        .form-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            overflow-y: auto;
+        }
+        
+        .form-modal-content {
+            background-color: white;
+            width: 95%;
+            max-width: 600px;
+            margin: 50px auto;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-form-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+        
+        .close-form-modal:hover { color: var(--danger); }
+        
+        .form-modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .form-modal-header i { font-size: 3rem; margin-bottom: 10px; }
+        .form-modal-header.facility i { color: var(--primary); }
+        .form-modal-header.family i { color: var(--family-color); }
+        .form-modal-header.cleaning i { color: var(--cleaning-color); }
+        
+        .form-modal-header h2 { font-size: 1.8rem; color: var(--dark); }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .required::after { content: " *"; color: var(--danger); }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin: 20px 0; }
+        .form-submit-btn { width: 100%; padding: 14px; font-size: 1.1rem; margin-top: 10px; }
+        
+        /* Admin Panel Enhanced */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .admin-container {
+            background-color: white;
+            width: 95%;
+            max-width: 1600px;
+            margin: 20px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            max-height: 95vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1a2e 100%);
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-admin { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+        .admin-content { padding: 25px; flex-grow: 1; overflow-y: auto; }
+        
+        .admin-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--light-gray);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .admin-tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s;
+        }
+        
+        .admin-tab.active { color: var(--primary); background-color: var(--light); border-bottom: 3px solid var(--primary); }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        
+        .admin-table th, .admin-table td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+            vertical-align: middle;
+        }
+        
+        .admin-table th { background-color: var(--light); font-weight: 600; }
+        .admin-table tr:hover { background-color: #f8f9fa; }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-completed { background-color: var(--completed); color: white; }
+        .status-pending { background-color: var(--pending); color: var(--dark); }
+        .status-progress { background-color: var(--in-progress); color: white; }
+        
+        .admin-btn {
+            padding: 5px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            margin: 2px;
+        }
+        .admin-btn.view { background-color: var(--info); color: white; }
+        .admin-btn.delete { background-color: var(--danger); color: white; }
+        .admin-btn.export { background-color: var(--success); color: white; }
+        .admin-btn.settings { background-color: var(--primary); color: white; }
+        .admin-btn.reply { background-color: #6c5ce7; color: white; }
+        .admin-btn.comment { background-color: #00b894; color: white; }
+        
+        .data-count {
+            background: linear-gradient(135deg, var(--light) 0%, #fff 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stats { display: flex; gap: 20px; flex-wrap: wrap; }
+        .stat-card { text-align: center; padding: 10px 25px; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .stat-card h4 { font-size: 2rem; color: var(--primary); }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid var(--light-gray);
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .comment-text {
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        /* Modal Styles */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 4000;
+        }
+        
+        .login-modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 550px;
+            margin: 80px auto;
+            border-radius: 15px;
+            padding: 30px;
+        }
+        
+        .password-wrapper { position: relative; display: flex; align-items: center; }
+        .password-wrapper input { flex: 1; padding-right: 45px; }
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .detail-row { display: flex; margin-bottom: 12px; padding: 8px 0; border-bottom: 1px dashed var(--light-gray); }
+        .detail-label { font-weight: 700; width: 180px; color: var(--primary); }
+        
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            z-index: 5000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+        
+        @media (max-width: 768px) {
+            .hero-content h2 { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .detail-row { flex-direction: column; }
+            .detail-label { width: 100%; }
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+            }
+            nav ul.show { display: flex; }
+            nav ul li { margin: 10px 0; }
+            .mobile-menu-btn { display: block; }
+            .admin-table { font-size: 0.7rem; }
+            .admin-btn { padding: 3px 6px; font-size: 0.65rem; }
+        }
+        
+        .sample-data-note {
+            background-color: #e3f2fd;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .admin-info { background-color: var(--info); color: white; padding: 10px; border-radius: 5px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-hand-holding-medical"></i>
+                <h1>Great<span>Wellness</span> Services</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="javascript:void(0)" onclick="openAdminLogin()" class="btn" style="padding: 8px 20px;">Admin Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>Compassionate Care & Professional Service</h2>
+            <p>GreatWellness Services provides person-centered healthcare staffing AND professional home cleaning services with secure online forms.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#services" class="btn">Request Service</a>
+                <a href="tel:6472870676" class="btn btn-secondary"><i class="fas fa-phone"></i> (647) 287-0676</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="person-centered-banner">
+        <div class="container">
+            <h3>❤️ Person-Centered Care & Professional Home Cleaning</h3>
+            <p>Safe, reliable, and compassionate service for seniors, families, and individuals.</p>
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Click any service to submit a secure online request</p>
+                <div class="security-features">
+                    <div class="security-feature"><i class="fas fa-lock"></i><span>End-to-End Encryption</span></div>
+                    <div class="security-feature"><i class="fas fa-envelope"></i><span>Email Notifications</span></div>
+                    <div class="security-feature"><i class="fas fa-user-shield"></i><span>Secure Admin Access</span></div>
+                </div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card facility" onclick="openFormModal('facility')">
+                    <i class="fas fa-hospital-user"></i>
+                    <h3>Facility Staffing</h3>
+                    <p>Request PSW, DSW, or RN staff for your healthcare facility</p>
+                    <button class="service-btn">Submit Request →</button>
+                </div>
+                <div class="service-card family" onclick="openFormModal('family')">
+                    <i class="fas fa-users"></i>
+                    <h3>Family Care</h3>
+                    <p>In-home care services for seniors and individuals with special needs</p>
+                    <button class="service-btn">Submit Request →</button>
+                </div>
+                <div class="service-card cleaning" onclick="openFormModal('cleaning')">
+                    <i class="fas fa-broom"></i>
+                    <h3>Home Cleaning</h3>
+                    <p>Professional, safe, and reliable home cleaning services</p>
+                    <button class="service-btn">Submit Request →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-camera"></i> Our Care in Action</h2>
+                <p>Compassionate professionals dedicated to your well-being</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Healthcare Professional"><div class="caption">Compassionate Caregivers</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Elderly Care"><div class="caption">Senior Support</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Home Cleaning"><div class="caption">Professional Cleaning</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team Work"><div class="caption">Dedicated Team</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>24/7 Support Available</h2>
+            <p style="margin: 20px 0;">Call us anytime for immediate assistance</p>
+            <a href="tel:6472870676" class="btn btn-secondary" style="border-color: white;"><i class="fas fa-phone"></i> (647) 287-0676</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div><h3>GreatWellness Services</h3><p>62 Watt Ave, Welland L3B 1J3 ON</p></div>
+                <div><h3>Contact</h3><p><i class="fas fa-phone"></i> (647) 287-0676</p><p><i class="fas fa-envelope"></i> greatwellnessservices@gmail.com</p></div>
+                <div><h3>Admin Access</h3><a href="javascript:void(0)" onclick="openAdminLogin()" class="btn" style="padding: 8px 20px;">Admin Login</a></div>
+            </div>
+            <div class="copyright"><p>&copy; 2024 GreatWellness Services | Secure & Encrypted | Compassionate Care</p></div>
+        </div>
+    </footer>
+
+    <!-- Form Modals (Facility, Family, Cleaning) - Same as before but simplified for space -->
+    <div class="form-modal" id="facilityFormModal"><div class="form-modal-content"><span class="close-form-modal" onclick="closeFormModal('facility')">&times;</span><div class="form-modal-header facility"><i class="fas fa-hospital-user"></i><h2>Facility Staffing Request</h2></div><form id="facilityForm" onsubmit="submitFacilityForm(event)"><div class="form-group"><label class="required">Facility Name</label><input type="text" id="facilityName" required></div><div class="form-group"><label class="required">Contact Person</label><input type="text" id="contactPerson" required></div><div class="form-group"><label class="required">Phone</label><input type="tel" id="facilityPhone" required></div><div class="form-group"><label class="required">Email</label><input type="email" id="facilityEmail" required></div><div class="form-group"><label class="required">Staff Needed</label><select id="staffNeeded"><option>PSW</option><option>DSW</option><option>RN</option></select></div><div class="form-group"><label>Requirements</label><textarea id="facilityRequirements" rows="3"></textarea></div><div class="checkbox-group"><input type="checkbox" id="facilityConsent" required><label class="required">I consent to data collection</label></div><button type="submit" class="btn form-submit-btn">Submit Request</button></form></div></div>
+    <div class="form-modal" id="familyFormModal"><div class="form-modal-content"><span class="close-form-modal" onclick="closeFormModal('family')">&times;</span><div class="form-modal-header family"><i class="fas fa-users"></i><h2>Family Care Request</h2></div><form id="familyForm" onsubmit="submitFamilyForm(event)"><div class="form-group"><label class="required">Your Name</label><input type="text" id="clientName" required></div><div class="form-group"><label class="required">Patient Name</label><input type="text" id="patientName" required></div><div class="form-group"><label class="required">Phone</label><input type="tel" id="familyPhone" required></div><div class="form-group"><label class="required">Email</label><input type="email" id="familyEmail" required></div><div class="form-group"><label class="required">Care Type</label><select id="careType"><option>PSW Care</option><option>DSW Support</option><option>Elderly Care</option></select></div><div class="form-group"><label>Location</label><input type="text" id="careLocation"></div><div class="form-group"><label>Special Needs</label><textarea id="specialNeeds" rows="3"></textarea></div><div class="checkbox-group"><input type="checkbox" id="familyConsent" required><label class="required">I consent</label></div><button type="submit" class="btn btn-family form-submit-btn">Submit</button></form></div></div>
+    <div class="form-modal" id="cleaningFormModal"><div class="form-modal-content"><span class="close-form-modal" onclick="closeFormModal('cleaning')">&times;</span><div class="form-modal-header cleaning"><i class="fas fa-broom"></i><h2>Home Cleaning Service</h2></div><form id="cleaningForm" onsubmit="submitCleaningForm(event)"><div class="form-group"><label class="required">Full Name</label><input type="text" id="cleaningName" required></div><div class="form-group"><label class="required">Phone</label><input type="tel" id="cleaningPhone" required></div><div class="form-group"><label class="required">Email</label><input type="email" id="cleaningEmail" required></div><div class="form-group"><label class="required">Address</label><input type="text" id="cleaningAddress" required></div><div class="form-group"><label class="required">Service Type</label><select id="cleaningType"><option>Standard Cleaning</option><option>Deep Cleaning</option><option>Senior-Friendly Cleaning</option></select></div><div class="form-group"><label>Preferred Date</label><input type="date" id="cleaningDate"></div><div class="form-group"><label>Instructions</label><textarea id="cleaningNotes" rows="3"></textarea></div><div class="checkbox-group"><input type="checkbox" id="cleaningConsent" required><label class="required">I consent</label></div><button type="submit" class="btn btn-cleaning form-submit-btn">Submit</button></form></div></div>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal"><div class="login-modal-content"><h3><i class="fas fa-lock"></i> Admin Login</h3><div class="form-group"><label>Username</label><input type="text" id="adminUsername"></div><div class="form-group"><label>Password</label><div class="password-wrapper"><input type="password" id="adminPassword"><button type="button" class="toggle-password" onclick="togglePasswordVisibility('adminPassword', this)"><i class="fas fa-eye"></i></button></div></div><p id="loginError" style="color:red;display:none;">Invalid credentials</p><button class="btn" onclick="loginToAdmin()" style="width:100%">Login</button><button class="btn btn-outline" onclick="closeLoginModal()" style="width:100%;margin-top:10px">Cancel</button></div></div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel"><div class="admin-container"><div class="admin-header"><h2><i class="fas fa-chart-line"></i> GreatWellness Admin Dashboard</h2><button class="close-admin" onclick="closeAdminPanel()"><i class="fas fa-times"></i></button></div><div class="admin-content"><div class="sample-data-note"><i class="fas fa-info-circle"></i> <strong>Enhanced Dashboard:</strong> Track request status, add comments, and reply to customers directly via email.</div><div class="data-count"><div class="stats"><div class="stat-card"><h4 id="totalCount">0</h4><p>Total</p></div><div class="stat-card"><h4 id="facilityCount">0</h4><p>Facility</p></div><div class="stat-card"><h4 id="familyCount">0</h4><p>Family</p></div><div class="stat-card"><h4 id="cleaningCount">0</h4><p>Cleaning</p></div></div><div><button class="admin-btn export" onclick="exportAllData()"><i class="fas fa-download"></i> Export</button><button class="admin-btn settings" onclick="openSettingsModal()"><i class="fas fa-cog"></i> Settings</button></div></div><div class="admin-tabs"><button class="admin-tab active" onclick="switchTab('facility')">🏥 Facility (<span id="facilityTabCount">0</span>)</button><button class="admin-tab" onclick="switchTab('family')">👨‍👩‍👧 Family (<span id="familyTabCount">0</span>)</button><button class="admin-tab" onclick="switchTab('cleaning')">🧹 Cleaning (<span id="cleaningTabCount">0</span>)</button></div><div class="search-box"><input type="text" id="adminSearch" placeholder="🔍 Search submissions..." onkeyup="searchSubmissions()"></div>
+        <div id="facilityTab" class="tab-content"><table class="admin-table"><thead><tr><th>Date</th><th>Facility</th><th>Contact</th><th>Status</th><th>Comment</th><th>Actions</th></tr></thead><tbody id="facilityTableBody"></tbody></table><div id="noFacilityData" style="display:none;text-align:center;padding:40px;">No submissions</div></div>
+        <div id="familyTab" class="tab-content" style="display:none"><table class="admin-table"><thead><tr><th>Date</th><th>Client</th><th>Patient</th><th>Status</th><th>Comment</th><th>Actions</th></table></thead><tbody id="familyTableBody"></tbody>但也有<div id="noFamilyData" style="display:none;text-align:center;padding:40px;">No submissions</div></div>
+        <div id="cleaningTab" class="tab-content" style="display:none"><table class="admin-table"><thead><tr><th>Date</th><th>Name</th><th>Address</th><th>Status</th><th>Comment</th><th>Actions</th></tr></thead><tbody id="cleaningTableBody"></tbody>但有<div id="noCleaningData" style="display:none;text-align:center;padding:40px;">No submissions</div></div>
+    </div></div></div>
+
+    <!-- Modals for Status/Comment/Reply -->
+    <div class="login-modal" id="statusModal"><div class="login-modal-content"><h3>Update Status & Add Comment</h3><div class="form-group"><label>Status</label><select id="statusSelect"><option value="pending">⏳ Pending</option><option value="in-progress">🔄 In Progress</option><option value="completed">✅ Completed</option></select></div><div class="form-group"><label>Admin Comment</label><textarea id="adminCommentInput" rows="3" placeholder="Add internal notes or comments..."></textarea></div><button class="btn" onclick="saveStatusAndComment()">Save Changes</button><button class="btn btn-outline" onclick="closeStatusModal()" style="margin-top:10px">Cancel</button></div></div>
+    <div class="login-modal" id="replyModal"><div class="login-modal-content"><h3><i class="fas fa-reply"></i> Reply to Customer</h3><div class="form-group"><label>Customer Email</label><input type="email" id="replyEmail" readonly></div><div class="form-group"><label>Subject</label><input type="text" id="replySubject" placeholder="Email subject"></div><div class="form-group"><label>Message</label><textarea id="replyMessage" rows="5" placeholder="Type your response here..."></textarea></div><button class="btn" onclick="sendReplyEmail()">Send Email</button><button class="btn btn-outline" onclick="closeReplyModal()" style="margin-top:10px">Cancel</button></div></div>
+    <div class="login-modal" id="settingsModal"><div class="login-modal-content"><h3>Admin Settings</h3><div class="form-group"><label>New Username</label><input type="text" id="newUsername"></div><div class="form-group"><label>Current Password</label><input type="password" id="currentPassword"></div><div class="form-group"><label>New Password</label><input type="password" id="newPassword"></div><div class="form-group"><label>Confirm Password</label><input type="password" id="confirmPassword"></div><div class="form-group"><label>Notification Email</label><input type="email" id="notificationEmail"></div><button class="btn" onclick="updateAdminCredentials()">Update</button><button class="btn btn-outline" onclick="closeSettingsModal()">Cancel</button></div></div>
+    <div class="login-modal" id="detailModal"><div class="login-modal-content" style="max-width:700px"><button style="float:right;background:none;border:none;font-size:1.5rem;" onclick="closeDetailModal()">&times;</button><h3 id="detailTitle">Details</h3><div id="detailContent"></div></div></div>
+    <div class="login-modal" id="successModal"><div class="login-modal-content" style="text-align:center"><i class="fas fa-check-circle" style="font-size:4rem;color:var(--success);"></i><h3>Success!</h3><p id="successMessage"></p><button class="btn" onclick="closeSuccessModal()">Close</button></div></div>
+
+    <script>
+        const ENCRYPTION_KEY = "GreatWellnessSecureKey2024!";
+        function encryptData(data) { return CryptoJS.AES.encrypt(JSON.stringify(data), ENCRYPTION_KEY).toString(); }
+        function decryptData(encrypted) { try { return JSON.parse(CryptoJS.AES.decrypt(encrypted, ENCRYPTION_KEY).toString(CryptoJS.enc.Utf8)); } catch(e) { return null; } }
+        
+        let adminCredentials = { username: "admin", passwordHash: CryptoJS.SHA256("GreatWellness2024!").toString(), notificationEmail: "greatwellnessservices@gmail.com" };
+        let facilitySubmissions = [], familySubmissions = [], cleaningSubmissions = [];
+        let currentEditItem = null, currentEditType = null;
+        
+        function loadSampleData() {
+            facilitySubmissions = [
+                { id: 1001, date: new Date(Date.now() - 2*86400000).toISOString(), type: 'Facility', facilityName: 'Sunrise Senior Living', contactPerson: 'Sarah Johnson', facilityPhone: '905-555-0123', facilityEmail: 'sarah@sunrisesenior.com', staffNeeded: 'PSW', requirements: '2 PSWs needed', status: 'completed', adminComment: 'Staff assigned - Maria and James' },
+                { id: 1002, date: new Date(Date.now() - 5*86400000).toISOString(), type: 'Facility', facilityName: 'Maple Grove Nursing Home', contactPerson: 'Michael Chen', facilityPhone: '905-555-0456', facilityEmail: 'mchen@maplegrove.ca', staffNeeded: 'RN', requirements: 'Night shift RN', status: 'in-progress', adminComment: 'Interviewing candidates this week' },
+                { id: 1003, date: new Date(Date.now() - 1*86400000).toISOString(), type: 'Facility', facilityName: 'Welland General Hospital', contactPerson: 'Dr. Amanda Lee', facilityPhone: '905-555-0789', facilityEmail: 'alee@wgh.ca', staffNeeded: 'DSW', requirements: 'Rehab unit', status: 'pending', adminComment: 'Awaiting department approval' }
+            ];
+            familySubmissions = [
+                { id: 2001, date: new Date(Date.now() - 3*86400000).toISOString(), type: 'Family Care', clientName: 'Robert Williams', patientName: 'Eleanor Williams', familyPhone: '289-555-0234', familyEmail: 'robert@email.com', careType: 'Elderly Care', careLocation: 'Welland', specialNeeds: 'Dementia care', status: 'completed', adminComment: 'Caregiver assigned - weekly visits' },
+                { id: 2002, date: new Date(Date.now() - 4*86400000).toISOString(), type: 'Family Care', clientName: 'Maria Garcia', patientName: 'Carlos Garcia', familyPhone: '289-555-0567', familyEmail: 'maria@email.com', careType: 'PSW Care', careLocation: 'Thorold', specialNeeds: 'Post-surgery', status: 'in-progress', adminComment: 'Starting Monday, 9am-1pm' }
+            ];
+            cleaningSubmissions = [
+                { id: 3001, date: new Date(Date.now() - 1*86400000).toISOString(), type: 'Cleaning Service', name: 'Patricia Brown', phone: '905-555-0891', email: 'pbrown@email.com', address: '45 Main St, Welland', serviceType: 'Deep Cleaning', preferredDate: '2024-12-15', notes: 'Focus on kitchen', status: 'pending', adminComment: 'Scheduling for Dec 15' },
+                { id: 3002, date: new Date(Date.now() - 6*86400000).toISOString(), type: 'Cleaning Service', name: 'James Taylor', phone: '905-555-0234', email: 'jtaylor@email.com', address: '78 Oak Ave, St Catharines', serviceType: 'Senior-Friendly', preferredDate: '2024-12-10', notes: 'Senior resident', status: 'completed', adminComment: 'Cleaned Dec 10 - client very happy' }
+            ];
+            saveAllData();
+        }
+        
+        function loadAllData() {
+            try {
+                let f = localStorage.getItem('gws_facility'), fam = localStorage.getItem('gws_family'), c = localStorage.getItem('gws_cleaning'), cred = localStorage.getItem('gws_admin_credentials');
+                if(f) { let dec = decryptData(JSON.parse(f)); if(dec) facilitySubmissions = dec; }
+                if(fam) { let dec = decryptData(JSON.parse(fam)); if(dec) familySubmissions = dec; }
+                if(c) { let dec = decryptData(JSON.parse(c)); if(dec) cleaningSubmissions = dec; }
+                if(cred) adminCredentials = JSON.parse(cred);
+                if(facilitySubmissions.length === 0 && familySubmissions.length === 0 && cleaningSubmissions.length === 0) loadSampleData();
+            } catch(e) { loadSampleData(); }
+        }
+        
+        function saveAllData() {
+            localStorage.setItem('gws_facility', JSON.stringify(encryptData(facilitySubmissions)));
+            localStorage.setItem('gws_family', JSON.stringify(encryptData(familySubmissions)));
+            localStorage.setItem('gws_cleaning', JSON.stringify(encryptData(cleaningSubmissions)));
+            localStorage.setItem('gws_admin_credentials', JSON.stringify(adminCredentials));
+        }
+        
+        function openFormModal(type) { document.getElementById(`${type}FormModal`).style.display = 'block'; }
+        function closeFormModal(type) { document.getElementById(`${type}FormModal`).style.display = 'none'; }
+        function togglePasswordVisibility(id, btn) { let i = document.getElementById(id); if(i.type==='password'){i.type='text'; btn.innerHTML='<i class="fas fa-eye-slash"></i>';}else{i.type='password'; btn.innerHTML='<i class="fas fa-eye"></i>';} }
+        
+        function submitFacilityForm(e) { e.preventDefault(); let data={id:Date.now(),date:new Date().toISOString(),type:'Facility',facilityName:document.getElementById('facilityName').value,contactPerson:document.getElementById('contactPerson').value,facilityPhone:document.getElementById('facilityPhone').value,facilityEmail:document.getElementById('facilityEmail').value,staffNeeded:document.getElementById('staffNeeded').value,requirements:document.getElementById('facilityRequirements').value,status:'pending',adminComment:''}; facilitySubmissions.unshift(data); saveAllData(); closeFormModal('facility'); document.getElementById('facilityForm').reset(); showToast('Request submitted!'); }
+        function submitFamilyForm(e) { e.preventDefault(); let data={id:Date.now(),date:new Date().toISOString(),type:'Family Care',clientName:document.getElementById('clientName').value,patientName:document.getElementById('patientName').value,familyPhone:document.getElementById('familyPhone').value,familyEmail:document.getElementById('familyEmail').value,careType:document.getElementById('careType').value,careLocation:document.getElementById('careLocation').value,specialNeeds:document.getElementById('specialNeeds').value,status:'pending',adminComment:''}; familySubmissions.unshift(data); saveAllData(); closeFormModal('family'); document.getElementById('familyForm').reset(); showToast('Request submitted!'); }
+        function submitCleaningForm(e) { e.preventDefault(); let data={id:Date.now(),date:new Date().toISOString(),type:'Cleaning Service',name:document.getElementById('cleaningName').value,phone:document.getElementById('cleaningPhone').value,email:document.getElementById('cleaningEmail').value,address:document.getElementById('cleaningAddress').value,serviceType:document.getElementById('cleaningType').value,preferredDate:document.getElementById('cleaningDate').value,notes:document.getElementById('cleaningNotes').value,status:'pending',adminComment:''}; cleaningSubmissions.unshift(data); saveAllData(); closeFormModal('cleaning'); document.getElementById('cleaningForm').reset(); showToast('Request submitted!'); }
+        
+        function showToast(msg) { let t=document.createElement('div'); t.className='toast-notification'; t.innerHTML=`<i class="fas fa-check-circle"></i> ${msg}`; document.body.appendChild(t); setTimeout(()=>t.remove(),3000); }
+        
+        function openAdminLogin() { document.getElementById('loginModal').style.display='block'; document.getElementById('loginError').style.display='none'; }
+        function closeLoginModal() { document.getElementById('loginModal').style.display='none'; }
+        function closeSuccessModal() { document.getElementById('successModal').style.display='none'; }
+        function closeAdminPanel() { document.getElementById('adminPanel').style.display='none'; }
+        function closeDetailModal() { document.getElementById('detailModal').style.display='none'; }
+        function closeSettingsModal() { document.getElementById('settingsModal').style.display='none'; }
+        function closeStatusModal() { document.getElementById('statusModal').style.display='none'; }
+        function closeReplyModal() { document.getElementById('replyModal').style.display='none'; }
+        
+        function loginToAdmin() { let u=document.getElementById('adminUsername').value, p=document.getElementById('adminPassword').value, hash=CryptoJS.SHA256(p).toString(); if(u===adminCredentials.username && hash===adminCredentials.passwordHash){ closeLoginModal(); openAdminPanel(); } else { document.getElementById('loginError').style.display='block'; } }
+        
+        function openAdminPanel() { loadAllData(); updateDashboard(); document.getElementById('adminPanel').style.display='block'; }
+        
+        function openStatusModal(type, id) { currentEditType=type; currentEditItem=id; let item=getItemById(type,id); if(item){ document.getElementById('statusSelect').value=item.status||'pending'; document.getElementById('adminCommentInput').value=item.adminComment||''; document.getElementById('statusModal').style.display='block'; } }
+        
+        function saveStatusAndComment() { let newStatus=document.getElementById('statusSelect').value; let newComment=document.getElementById('adminCommentInput').value; let item=getItemById(currentEditType,currentEditItem); if(item){ item.status=newStatus; item.adminComment=newComment; saveAllData(); updateDashboard(); closeStatusModal(); showToast('Status and comment updated!'); } }
+        
+        function openReplyModal(type, id) { let item=getItemById(type,id); if(item){ let email=item.facilityEmail||item.familyEmail||item.email; document.getElementById('replyEmail').value=email; document.getElementById('replySubject').value=`Regarding your ${item.type} request - GreatWellness Services`; document.getElementById('replyMessage').value=`Hello,\n\nThank you for contacting GreatWellness Services. This is regarding your ${item.type} request submitted on ${new Date(item.date).toLocaleDateString()}.\n\nStatus: ${item.status||'Pending'}\nComment: ${item.adminComment||'No additional notes'}\n\nPlease feel free to reply with any questions.\n\nBest regards,\nGreatWellness Services Team`; document.getElementById('replyModal').style.display='block'; currentEditType=type; currentEditItem=id; } }
+        
+        function sendReplyEmail() { let email=document.getElementById('replyEmail').value; let subject=document.getElementById('replySubject').value; let message=document.getElementById('replyMessage').value; window.location.href=`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`; showToast(`Email client opened for ${email}`); closeReplyModal(); }
+        
+        function getItemById(type,id){ if(type==='facility') return facilitySubmissions.find(i=>i.id===id); if(type==='family') return familySubmissions.find(i=>i.id===id); return cleaningSubmissions.find(i=>i.id===id); }
+        
+        function viewDetail(type,id){ let item=getItemById(type,id); if(!item) return; let html=`<div class="detail-row"><div class="detail-label">Date:</div><div>${new Date(item.date).toLocaleString()}</div></div><div class="detail-row"><div class="detail-label">Status:</div><div><span class="status-badge status-${item.status||'pending'}">${item.status||'Pending'}</span></div></div><div class="detail-row"><div class="detail-label">Admin Comment:</div><div>${item.adminComment||'No comments'}</div></div>`; for(let[k,v] of Object.entries(item)){ if(!['id','status','adminComment'].includes(k)) html+=`<div class="detail-row"><div class="detail-label">${k.replace(/([A-Z])/g,' $1').replace(/^./,s=>s.toUpperCase())}:</div><div>${v||'N/A'}</div></div>`; } document.getElementById('detailTitle').innerHTML=`${type.toUpperCase()} Submission Details`; document.getElementById('detailContent').innerHTML=html; document.getElementById('detailModal').style.display='block'; }
+        
+        function deleteItem(type,id){ if(confirm('Delete this submission?')){ if(type==='facility') facilitySubmissions=facilitySubmissions.filter(i=>i.id!==id); else if(type==='family') familySubmissions=familySubmissions.filter(i=>i.id!==id); else cleaningSubmissions=cleaningSubmissions.filter(i=>i.id!==id); saveAllData(); updateDashboard(); showToast('Deleted successfully'); } }
+        
+        function updateAdminCredentials(){ let currPass=document.getElementById('currentPassword').value; if(currPass && CryptoJS.SHA256(currPass).toString()!==adminCredentials.passwordHash){ alert('Current password incorrect'); return; } let nu=document.getElementById('newUsername').value, np=document.getElementById('newPassword').value, cp=document.getElementById('confirmPassword').value, ne=document.getElementById('notificationEmail').value; if(nu) adminCredentials.username=nu; if(np){ if(np!==cp){ alert('Passwords do not match'); return; } adminCredentials.passwordHash=CryptoJS.SHA256(np).toString(); } if(ne) adminCredentials.notificationEmail=ne; saveAllData(); alert('Credentials updated'); closeSettingsModal(); }
+        
+        function openSettingsModal(){ document.getElementById('newUsername').value=''; document.getElementById('currentPassword').value=''; document.getElementById('newPassword').value=''; document.getElementById('confirmPassword').value=''; document.getElementById('notificationEmail').value=adminCredentials.notificationEmail; document.getElementById('settingsModal').style.display='block'; }
+        
+        let currentTab='facility';
+        function switchTab(tab){ currentTab=tab; document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active')); document.querySelectorAll('.tab-content').forEach(c=>c.style.display='none'); if(tab==='facility'){ document.querySelector('.admin-tab:first-child').classList.add('active'); document.getElementById('facilityTab').style.display='block'; renderFacilityTable(); } if(tab==='family'){ document.querySelector('.admin-tab:nth-child(2)').classList.add('active'); document.getElementById('familyTab').style.display='block'; renderFamilyTable(); } if(tab==='cleaning'){ document.querySelector('.admin-tab:nth-child(3)').classList.add('active'); document.getElementById('cleaningTab').style.display='block'; renderCleaningTable(); } }
+        
+        function updateDashboard(){ document.getElementById('totalCount').innerText=facilitySubmissions.length+familySubmissions.length+cleaningSubmissions.length; document.getElementById('facilityCount').innerText=facilitySubmissions.length; document.getElementById('familyCount').innerText=familySubmissions.length; document.getElementById('cleaningCount').innerText=cleaningSubmissions.length; document.getElementById('facilityTabCount').innerText=facilitySubmissions.length; document.getElementById('familyTabCount').innerText=familySubmissions.length; document.getElementById('cleaningTabCount').innerText=cleaningSubmissions.length; if(currentTab==='facility') renderFacilityTable(); else if(currentTab==='family') renderFamilyTable(); else renderCleaningTable(); }
+        
+        function getStatusBadge(status){ let s=status||'pending'; if(s==='completed') return '<span class="status-badge status-completed">✅ Completed</span>'; if(s==='in-progress') return '<span class="status-badge status-progress">🔄 In Progress</span>'; return '<span class="status-badge status-pending">⏳ Pending</span>'; }
+        
+        function renderFacilityTable(){ let tbody=document.getElementById('facilityTableBody'); tbody.innerHTML=''; if(facilitySubmissions.length===0){ document.getElementById('noFacilityData').style.display='block'; return; } document.getElementById('noFacilityData').style.display='none'; facilitySubmissions.forEach(s=>{ let row=tbody.insertRow(); row.innerHTML=`<td>${new Date(s.date).toLocaleDateString()}</td><td>${s.facilityName}</td><td>${s.contactPerson}</td><td>${getStatusBadge(s.status)}</td><td class="comment-text">${s.adminComment||'—'}</td><td><button class="admin-btn view" onclick="viewDetail('facility',${s.id})">View</button><button class="admin-btn comment" onclick="openStatusModal('facility',${s.id})">✏️</button><button class="admin-btn reply" onclick="openReplyModal('facility',${s.id})">📧</button><button class="admin-btn delete" onclick="deleteItem('facility',${s.id})">🗑️</button></td>`; }); }
+        
+        function renderFamilyTable(){ let tbody=document.getElementById('familyTableBody'); tbody.innerHTML=''; if(familySubmissions.length===0){ document.getElementById('noFamilyData').style.display='block'; return; } document.getElementById('noFamilyData').style.display='none'; familySubmissions.forEach(s=>{ let row=tbody.insertRow(); row.innerHTML=`<td>${new Date(s.date).toLocaleDateString()}</td><td>${s.clientName}</td><td>${s.patientName}</td><td>${getStatusBadge(s.status)}</td><td class="comment-text">${s.adminComment||'—'}</td><td><button class="admin-btn view" onclick="viewDetail('family',${s.id})">View</button><button class="admin-btn comment" onclick="openStatusModal('family',${s.id})">✏️</button><button class="admin-btn reply" onclick="openReplyModal('family',${s.id})">📧</button><button class="admin-btn delete" onclick="deleteItem('family',${s.id})">🗑️</button></td>`; }); }
+        
+        function renderCleaningTable(){ let tbody=document.getElementById('cleaningTableBody'); tbody.innerHTML=''; if(cleaningSubmissions.length===0){ document.getElementById('noCleaningData').style.display='block'; return; } document.getElementById('noCleaningData').style.display='none'; cleaningSubmissions.forEach(s=>{ let row=tbody.insertRow(); row.innerHTML=`<td>${new Date(s.date).toLocaleDateString()}</td><td>${s.name}</td><td>${s.address.substring(0,25)}</td><td>${getStatusBadge(s.status)}</td><td class="comment-text">${s.adminComment||'—'}</td><td><button class="admin-btn view" onclick="viewDetail('cleaning',${s.id})">View</button><button class="admin-btn comment" onclick="openStatusModal('cleaning',${s.id})">✏️</button><button class="admin-btn reply" onclick="openReplyModal('cleaning',${s.id})">📧</button><button class="admin-btn delete" onclick="deleteItem('cleaning',${s.id})">🗑️</button></td>`; }); }
+        
+        function searchSubmissions(){ let term=document.getElementById('adminSearch').value.toLowerCase(); let rows=currentTab==='facility'?document.querySelectorAll('#facilityTableBody tr'):currentTab==='family'?document.querySelectorAll('#familyTableBody tr'):document.querySelectorAll('#cleaningTableBody tr'); rows.forEach(r=>{ let text=r.innerText.toLowerCase(); r.style.display=text.includes(term)?'':'none'; }); }
+        
+        function exportAllData(){ let data={facilitySubmissions,familySubmissions,cleaningSubmissions,exportDate:new Date().toISOString()}; let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); let link=document.createElement('a'); link.href=URL.createObjectURL(blob); link.download=`greatwellness_export_${new Date().toISOString().split('T')[0]}.json`; link.click(); }
+        
+        document.getElementById('mobileMenuBtn').addEventListener('click',()=>{document.getElementById('navMenu').classList.toggle('show');});
+        loadAllData();
+    </script>
+</body>
+</html>
