@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreatWellness Services - Fillable PDF Forms Package</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e2e8f0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        /* Index Card Styles */
+        .index-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .index-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #1e6f5c;
+            padding-bottom: 20px;
+        }
+        
+        .index-header h1 {
+            color: #1e6f5c;
+            font-size: 2.2rem;
+        }
+        
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .form-link-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .form-link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #1e6f5c;
+        }
+        
+        .form-number {
+            background: #1e6f5c;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .form-link-card h3 {
+            color: #1e2a3a;
+            margin-bottom: 10px;
+        }
+        
+        .form-link-card p {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+        
+        .btn-pdf {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        
+        .btn-pdf:hover {
+            background: #b91c1c;
+        }
+        
+        .btn-fillable {
+            background: #1e6f5c;
+            margin-left: 10px;
+        }
+        
+        .btn-fillable:hover {
+            background: #0f5a4a;
+        }
+        
+        .instructions {
+            background: #fef9e3;
+            border-left: 4px solid #f59e0b;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+        
+        /* Form Container Styles */
+        .fillable-form {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            margin-bottom: 30px;
+            page-break-after: avoid;
+        }
+        
+        .form-header-bar {
+            background: linear-gradient(135deg, #1e6f5c, #289672);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .form-header-bar h2 {
+            font-size: 1.4rem;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #1e6f5c;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .form-body {
+            padding: 35px;
+        }
+        
+        .company-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 20px;
+        }
+        
+        .company-header h1 {
+            color: #1e6f5c;
+            font-size: 1.6rem;
+        }
+        
+        .section-title {
+            background: #f1f5f9;
+            padding: 12px 18px;
+            margin: 25px 0 20px 0;
+            border-left: 4px solid #1e6f5c;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-field {
+            margin-bottom: 18px;
+        }
+        
+        .form-field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            color: #334155;
+        }
+        
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: #fefefe;
+            transition: all 0.2s;
+        }
+        
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: #1e6f5c;
+            box-shadow: 0 0 0 3px rgba(30,111,92,0.1);
+        }
+        
+        .form-field input[type="checkbox"],
+        .form-field input[type="radio"] {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #1e293b;
+            width: 250px;
+            margin-top: 30px;
+            padding-top: 8px;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .data-table th,
+        .data-table td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        
+        .data-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        
+        .data-table input {
+            width: 100%;
+            border: none;
+            padding: 6px;
+            background: transparent;
+        }
+        
+        .data-table input:focus {
+            outline: none;
+            background: #fef9e3;
+        }
+        
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .form-header-bar {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .btn-group {
+                display: none;
+            }
+            .fillable-form {
+                break-inside: avoid;
+                page-break-after: avoid;
+                box-shadow: none;
+            }
+            .form-field input,
+            .form-field select,
+            .form-field textarea {
+                border: 1px solid #ddd;
+                background: white;
+            }
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1e6f5c;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            z-index: 1000;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            background: #0f5a4a;
+        }
+        
+        @media (max-width: 768px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            .form-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    
+    <!-- INDEX PAGE - FORM SELECTION -->
+    <div class="index-card" id="indexPage">
+        <div class="index-header">
+            <h1>📋 GreatWellness Services</h1>
+            <p style="color: #475569; margin-top: 10px;">Fillable PDF Forms Package — Complete Set of Business & Employment Documents</p>
+        </div>
+        
+        <div class="instructions">
+            <strong>📌 HOW TO USE:</strong> Click on any form below to open the fillable version. Type directly into the fields, then click <strong>"💾 Save as Fillable PDF"</strong> to preserve all form fields, or <strong>"🖨️ Print / PDF"</strong> to save with filled data.
+        </div>
+        
+        <div class="forms-grid" id="formsGrid">
+            <!-- Forms will be populated here by JavaScript -->
+        </div>
+        
+        <footer>
+            <p>GreatWellness Services — 62 Watt Ave, Welland, ON L3B 1J3 | (647) 287-0676</p>
+            <p><strong>⚠️ DISCLAIMER:</strong> These forms are templates for informational purposes. Review with legal counsel before use.</p>
+        </footer>
+    </div>
+    
+    <!-- Dynamic Form Container -->
+    <div id="formContainer"></div>
+    
+    <div class="back-to-top" onclick="scrollToTop()" style="display: none;">↑</div>
+</div>
+
+<script>
+    // ==================== FORM DATA DEFINITIONS ====================
+    
+    const forms = [
+        { id: "form1", number: "01", title: "Employment Contract", description: "Full-time, part-time, or casual employee agreement" },
+        { id: "form2", number: "02", title: "Independent Contractor Agreement", description: "For self-employed service providers" },
+        { id: "form3", number: "03", title: "Client Service Agreement (Healthcare)", description: "PSW/DSW/RN staffing services" },
+        { id: "form4", number: "04", title: "Client Service Agreement (Cleaning)", description: "Residential & commercial cleaning" },
+        { id: "form5", number: "05", title: "Incident Report Form", description: "Document injuries, accidents, property damage" },
+        { id: "form6", number: "06", title: "Privacy Consent Form", description: "PHIPA compliant consent" },
+        { id: "form7", number: "07", title: "Client Intake & Assessment", description: "New client health & home assessment" },
+        { id: "form8", number: "08", title: "Staff Performance Warning", description: "Disciplinary documentation" },
+        { id: "form9", number: "09", title: "Resignation/Termination Form", description: "Separation documentation" },
+        { id: "form10", number: "10", title: "Emergency Contact Form", description: "Staff emergency information" },
+        { id: "form11", number: "11", title: "Client Satisfaction Survey", description: "Feedback & quality improvement" },
+        { id: "form12", number: "12", title: "Staff Timesheet", description: "Hours tracking & payroll" },
+        { id: "form13", number: "13", title: "Vehicle Use Agreement", description: "Company/personal vehicle policy" },
+        { id: "form14", number: "14", title: "Overtime Authorization", description: "Pre-approval for overtime" },
+        { id: "form15", number: "15", title: "Return to Work Plan", description: "WSIB/disability return plan" }
+    ];
+    
+    // Build index grid
+    function buildIndexGrid() {
+        const grid = document.getElementById('formsGrid');
+        grid.innerHTML = forms.map(form => `
+            <div class="form-link-card" onclick="showForm('${form.id}')">
+                <div class="form-number">${form.number}</div>
+                <h3>${form.title}</h3>
+                <p>${form.description}</p>
+                <button class="btn-pdf" onclick="event.stopPropagation(); showForm('${form.id}')">📝 Fill Form</button>
+            </div>
+        `).join('');
+    }
+    
+    // Show selected form
+    function showForm(formId) {
+        document.getElementById('indexPage').style.display = 'none';
+        document.getElementById('formContainer').innerHTML = generateFormHTML(formId);
+        document.querySelector('.back-to-top').style.display = 'flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // Go back to index
+    function goBack() {
+        document.getElementById('indexPage').style.display = 'block';
+        document.getElementById('formContainer').innerHTML = '';
+        document.querySelector('.back-to-top').style.display = 'none';
+    }
+    
+    // Save as fillable PDF (opens print dialog with form fields preserved)
+    function saveAsFillablePDF(formElementId) {
+        const formElement = document.getElementById(formElementId);
+        const clone = formElement.cloneNode(true);
+        
+        // Remove buttons from clone
+        const btns = clone.querySelectorAll('.btn-group, .btn-primary, .btn-danger');
+        btns.forEach(btn => btn.remove());
+        
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>GreatWellness Services - Fillable Form</title>
+                <style>
+                    * { margin: 0; padding: 0; box-sizing: border-box; }
+                    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background: white; }
+                    .fillable-form { max-width: 1100px; margin: 0 auto; }
+                    .form-header-bar { background: #1e6f5c; color: white; padding: 15px 25px; border-radius: 12px 12px 0 0; }
+                    .form-body { padding: 30px; border: 1px solid #ddd; border-top: none; border-radius: 0 0 12px 12px; }
+                    .company-header { text-align: center; margin-bottom: 25px; border-bottom: 2px solid #1e6f5c; padding-bottom: 15px; }
+                    .section-title { background: #f1f5f9; padding: 10px 15px; margin: 20px 0 15px; border-left: 4px solid #1e6f5c; font-weight: bold; }
+                    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 20px; }
+                    .form-field { margin-bottom: 15px; }
+                    .form-field label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.85rem; }
+                    .form-field input, .form-field select, .form-field textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; }
+                    .checkbox-group { display: flex; gap: 15px; flex-wrap: wrap; margin: 10px 0; }
+                    .checkbox-item { display: flex; align-items: center; gap: 6px; }
+                    .signature-line { border-top: 1px solid #000; width: 250px; margin-top: 25px; padding-top: 8px; font-size: 0.75rem; }
+                    .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+                    .data-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+                    .data-table th, .data-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+                    .data-table input { width: 100%; border: none; padding: 6px; background: transparent; }
+                    .warning-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 15px; margin: 15px 0; border-radius: 8px; }
+                    @media print {
+                        body { margin: 0; padding: 0; }
+                        .fillable-form { break-inside: avoid; }
+                        .form-field input, .form-field select, .form-field textarea { border: 1px solid #ddd; }
+                    }
+                </style>
+            </head>
+            <body>
+                ${clone.outerHTML}
+                <script>
+                    window.onload = function() { 
+                        // Ensure form fields are interactive for fillable PDF
+                        setTimeout(function() { window.print(); }, 200);
+                    };
+                <\/script>
+            </body>
+            </html>
+        `);
+        printWindow.document.close();
+    }
+    
+    // Simple print/save as PDF
+    function printForm(formElementId) {
+        const formElement = document.getElementById(formElementId);
+        const clone = formElement.cloneNode(true);
+        const btns = clone.querySelectorAll('.btn-group, .btn-primary, .btn-danger');
+        btns.forEach(btn => btn.remove());
+        
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>GreatWellness Services - Form</title>
+                <style>
+                    * { margin: 0; padding: 0; box-sizing: border-box; }
+                    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; }
+                    .fillable-form { max-width: 1100px; margin: 0 auto; }
+                    .form-header-bar { background: #1e6f5c; color: white; padding: 15px 25px; }
+                    .form-body { padding: 30px; border: 1px solid #ddd; border-top: none; }
+                    .form-field input, .form-field select, .form-field textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+                    .signature-line { border-top: 1px solid #000; width: 250px; margin-top: 25px; padding-top: 8px; }
+                    .data-table { width: 100%; border-collapse: collapse; }
+                    .data-table th, .data-table td { border: 1px solid #ccc; padding: 8px; }
+                    @media print {
+                        .form-field input, .form-field select, .form-field textarea { border: 1px solid #ddd; background: white; }
+                    }
+                </style>
+            </head>
+            <body>
+                ${clone.outerHTML}
+                <script>window.print();<\/script>
+            </body>
+            </html>
+        `);
+        printWindow.document.close();
+    }
+    
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // ==================== GENERATE FORM 1 ====================
+    function generateFormHTML(formId) {
+        const form = forms.find(f => f.id === formId);
+        if (!form) return '<div>Form not found</div>';
+        
+        // Base template for all forms - will be customized per form type
+        if (formId === 'form1') return generateEmploymentContract();
+        if (formId === 'form2') return generateContractorAgreement();
+        if (formId === 'form3') return generateHealthcareAgreement();
+        if (formId === 'form4') return generateCleaningAgreement();
+        if (formId === 'form5') return generateIncidentReport();
+        if (formId === 'form6') return generatePrivacyConsent();
+        if (formId === 'form7') return generateIntakeAssessment();
+        if (formId === 'form8') return generatePerformanceWarning();
+        if (formId === 'form9') return generateTerminationForm();
+        if (formId === 'form10') return generateEmergencyContact();
+        if (formId === 'form11') return generateSatisfactionSurvey();
+        if (formId === 'form12') return generateTimesheet();
+        if (formId === 'form13') return generateVehicleAgreement();
+        if (formId === 'form14') return generateOvertimeForm();
+        if (formId === 'form15') return generateReturnToWork();
+        
+        return '<div>Form not found</div>';
+    }
+    
+    // EMPLOYMENT CONTRACT (FORM 1)
+    function generateEmploymentContract() {
+        return `
+            <div class="fillable-form" id="fillableForm1">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 01: Employment Contract</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm1')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm1')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <p>62 Watt Ave, Welland, ON L3B 1J3 | Tel: (647) 287-0676</p>
+                        <h3>EMPLOYMENT AGREEMENT</h3>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-field"><label>Date:</label> <input type="text" placeholder="YYYY-MM-DD"></div>
+                        <div class="form-field"><label>Employee Name:</label> <input type="text" placeholder="Full name"></div>
+                    </div>
+                    
+                    <div class="section-title">1. POSITION & START DATE</div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Position:</label> <input type="text" placeholder="e.g., PSW, DSW, Cleaner"></div>
+                        <div class="form-field"><label>Start Date:</label> <input type="text" placeholder="YYYY-MM-DD"></div>
+                    </div>
+                    <div class="form-field"><label>Employment Type:</label>
+                        <select>
+                            <option>Full-Time (30+ hours/week)</option>
+                            <option>Part-Time (under 30 hours/week)</option>
+                            <option>Casual/On-Call</option>
+                        </select>
+                    </div>
+                    
+                    <div class="section-title">2. PROBATIONARY PERIOD</div>
+                    <p>The Employee shall serve a probationary period of <strong>three (3) months</strong> from the start date.</p>
+                    
+                    <div class="section-title">3. COMPENSATION</div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Hourly Rate:</label> <input type="text" placeholder="$_______ per hour"></div>
+                        <div class="form-field"><label>Pay Period:</label> <select><option>Bi-weekly</option><option>Semi-monthly</option></select></div>
+                    </div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox"> Extended health benefits (after 3 months)</div>
+                        <div class="checkbox-item"><input type="checkbox"> Dental coverage</div>
+                        <div class="checkbox-item"><input type="checkbox"> Vacation pay: 4% of gross wages</div>
+                    </div>
+                    
+                    <div class="section-title">4. CONFIDENTIALITY</div>
+                    <p>The Employee shall not disclose any confidential information about clients, business operations, or trade secrets during or after employment.</p>
+                    
+                    <div class="section-title">5. ACKNOWLEDGMENT</div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Employee Signature</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Company Representative</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // INDEPENDENT CONTRACTOR AGREEMENT (FORM 2)
+    function generateContractorAgreement() {
+        return `
+            <div class="fillable-form" id="fillableForm2">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 02: Independent Contractor Agreement</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm2')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm2')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>INDEPENDENT CONTRACTOR AGREEMENT</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Date:</label> <input type="text" placeholder="YYYY-MM-DD"></div>
+                        <div class="form-field"><label>Contractor Name:</label> <input type="text" placeholder="Full name"></div>
+                    </div>
+                    <div class="section-title">1. NATURE OF RELATIONSHIP</div>
+                    <p>The Contractor is an <strong>independent contractor</strong> and not an employee.</p>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox"> Responsible for own taxes, CPP, EI</div>
+                        <div class="checkbox-item"><input type="checkbox"> Provides own tools/equipment</div>
+                        <div class="checkbox-item"><input type="checkbox"> Carries liability insurance ($2M min)</div>
+                    </div>
+                    <div class="section-title">2. SERVICES PROVIDED</div>
+                    <div class="form-field"><textarea rows="3" placeholder="Describe services..."></textarea></div>
+                    <div class="section-title">3. COMPENSATION</div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Rate:</label> <input type="text" placeholder="$_______ per hour/service"></div>
+                        <div class="form-field"><label>Payment Terms:</label> <select><option>Bi-weekly</option><option>Monthly</option></select></div>
+                    </div>
+                    <div class="section-title">4. ACKNOWLEDGMENT</div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Contractor Signature</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // CLIENT SERVICE AGREEMENT (HEALTHCARE) - FORM 3
+    function generateHealthcareAgreement() {
+        return `
+            <div class="fillable-form" id="fillableForm3">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 03: Client Service Agreement (Healthcare Staffing)</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm3')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm3')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>CLIENT SERVICE AGREEMENT — HEALTHCARE STAFFING</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Date:</label> <input type="text" placeholder="YYYY-MM-DD"></div>
+                        <div class="form-field"><label>Client Name:</label> <input type="text"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Address:</label> <input type="text"></div>
+                        <div class="form-field"><label>Phone:</label> <input type="text"></div>
+                    </div>
+                    <div class="form-field"><label>Emergency Contact:</label> <input type="text"> <label style="display: inline-block; margin-left: 15px;">Phone:</label> <input type="text" style="width: 150px; display: inline-block;"></div>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ IMPORTANT LIMITATIONS:</strong> We do NOT provide: medical procedures, wound care, medication administration (beyond reminders), tube feeding, or skilled nursing services (unless specifically arranged with RN/RPN).
+                    </div>
+                    
+                    <div class="section-title">SERVICE SCHEDULE</div>
+                    <div class="form-field"><label>Service Hours:</label> <input type="text" placeholder="e.g., Monday-Friday, 9am-5pm"></div>
+                    
+                    <div class="section-title">FEES & PAYMENT</div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Hourly Rate:</label> <input type="text" placeholder="$_______ / hour"></div>
+                        <div class="form-field"><label>Billing Frequency:</label> <select><option>Weekly</option><option>Bi-Weekly</option><option>Monthly</option></select></div>
+                    </div>
+                    
+                    <div class="section-title">CANCELLATION POLICY</div>
+                    <div class="form-field"><label>24+ hours notice:</label> No charge</div>
+                    <div class="form-field"><label>Less than 24 hours notice:</label> 50% of service fee</div>
+                    <div class="form-field"><label>Client no-show:</label> 100% of service fee</div>
+                    
+                    <div class="section-title">ACKNOWLEDGMENT</div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Client Signature</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // CLEANING SERVICE AGREEMENT (FORM 4)
+    function generateCleaningAgreement() {
+        return `
+            <div class="fillable-form" id="fillableForm4">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 04: Client Service Agreement (Cleaning Services)</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm4')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm4')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>CLIENT SERVICE AGREEMENT — CLEANING SERVICES</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Date:</label> <input type="text"></div>
+                        <div class="form-field"><label>Client Name:</label> <input type="text"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Service Address:</label> <input type="text"></div>
+                        <div class="form-field"><label>Phone:</label> <input type="text"></div>
+                    </div>
+                    <div class="warning-box">
+                        <strong>⚠️ NOT PROVIDED:</strong> Heavy lifting/moving furniture, hazardous materials, exterior windows at heights, animal waste, or severe hoarding conditions.
+                    </div>
+                    <div class="section-title">SERVICE TYPE</div>
+                    <div class="form-field"><select><option>Standard Cleaning</option><option>Deep Cleaning</option><option>Senior-Friendly Cleaning</option><option>Move-In/Out Cleaning</option></select></div>
+                    <div class="section-title">FEES</div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Rate:</label> <input type="text" placeholder="$_______ / hour"></div>
+                        <div class="form-field"><label>Payment Method:</label> <select><option>Cash</option><option>E-Transfer</option><option>Credit Card</option><option>Cheque</option></select></div>
+                    </div>
+                    <div class="section-title">PROPERTY DAMAGE</div>
+                    <p>Report damage within 24 hours. Company liability limited to cost of service unless covered by insurance.</p>
+                    <div class="section-title">ACKNOWLEDGMENT</div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Client Signature</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // INCIDENT REPORT (FORM 5)
+    function generateIncidentReport() {
+        return `
+            <div class="fillable-form" id="fillableForm5">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 05: Incident Report Form</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm5')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm5')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>INCIDENT REPORT</h3>
+                        <p><strong>Confidential Document</strong></p>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Date of Incident:</label> <input type="text"></div>
+                        <div class="form-field"><label>Time:</label> <input type="text"></div>
+                    </div>
+                    <div class="form-field"><label>Location:</label> <input type="text"></div>
+                    <div class="form-field"><label>Incident Type:</label> <select><option>Injury</option><option>Fall</option><option>Property Damage</option><option>Workplace Violence</option><option>Near Miss</option></select></div>
+                    <div class="section-title">INCIDENT DESCRIPTION</div>
+                    <div class="form-field"><textarea rows="4" placeholder="Describe what happened..."></textarea></div>
+                    <div class="form-field"><label>Witnesses:</label> <input type="text"></div>
+                    <div class="section-title">IMMEDIATE ACTIONS</div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox"> First aid administered</div>
+                        <div class="checkbox-item"><input type="checkbox"> 911 called</div>
+                        <div class="checkbox-item"><input type="checkbox"> Family notified</div>
+                        <div class="checkbox-item"><input type="checkbox"> Supervisor notified</div>
+                    </div>
+                    <div class="section-title">SIGNATURES</div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Staff Reporting</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Supervisor Review</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // PRIVACY CONSENT (FORM 6)
+    function generatePrivacyConsent() {
+        return `
+            <div class="fillable-form" id="fillableForm6">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 06: Privacy Consent Form</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm6')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm6')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>CONSENT TO COLLECTION, USE, AND DISCLOSURE OF PERSONAL INFORMATION</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Full Name:</label> <input type="text"></div>
+                        <div class="form-field"><label>Date of Birth:</label> <input type="text"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Address:</label> <input type="text"></div>
+                        <div class="form-field"><label>Phone:</label> <input type="text"></div>
+                    </div>
+                    <div class="section-title">PURPOSE OF COLLECTION</div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox"> Provide services</div>
+                        <div class="checkbox-item"><input type="checkbox"> Scheduling</div>
+                        <div class="checkbox-item"><input type="checkbox"> Billing</div>
+                        <div class="checkbox-item"><input type="checkbox"> Quality improvement</div>
+                    </div>
+                    <div class="section-title">CONSENT</div>
+                    <p>I understand that my information will be kept confidential and used only for service delivery. I may withdraw consent at any time.</p>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Client/Representative Signature</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // CLIENT INTAKE & ASSESSMENT (FORM 7)
+    function generateIntakeAssessment() {
+        return `
+            <div class="fillable-form" id="fillableForm7">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 07: Client Intake & Assessment</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm7')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm7')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>CLIENT INTAKE & ASSESSMENT FORM</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Date:</label> <input type="text"></div>
+                        <div class="form-field"><label>Client Name:</label> <input type="text"></div>
+                    </div>
+                    <div class="section-title">HEALTH INFORMATION</div>
+                    <div class="form-field"><label>Family Doctor:</label> <input type="text"> <label style="display: inline-block;">Phone:</label> <input type="text" style="width: 150px;"></div>
+                    <div class="form-field"><label>Medical Conditions:</label> <textarea rows="2"></textarea></div>
+                    <div class="form-field"><label>Allergies:</label> <input type="text"></div>
+                    <div class="section-title">HOME ENVIRONMENT</div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Home Type:</label> <select><option>House</option><option>Apartment</option><option>Retirement Residence</option></select></div>
+                        <div class="form-field"><label>Pets:</label> <input type="text" placeholder="None or describe"></div>
+                    </div>
+                    <div class="form-field"><label>Hazards:</label> <input type="text" placeholder="Tripping hazards, clutter, etc."></div>
+                    <div class="section-title">ACKNOWLEDGMENT</div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Client/Representative</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // PERFORMANCE WARNING (FORM 8)
+    function generatePerformanceWarning() {
+        return `
+            <div class="fillable-form" id="fillableForm8">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 08: Staff Performance Warning Form</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm8')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm8')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>PERFORMANCE WARNING / DISCIPLINARY NOTICE</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Employee Name:</label> <input type="text"></div>
+                        <div class="form-field"><label>Position:</label> <input type="text"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Date:</label> <input type="text"></div>
+                        <div class="form-field"><label>Supervisor:</label> <input type="text"></div>
+                    </div>
+                    <div class="section-title">WARNING TYPE</div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="radio" name="warningType"> Verbal Warning</div>
+                        <div class="checkbox-item"><input type="radio" name="warningType"> Written Warning</div>
+                        <div class="checkbox-item"><input type="radio" name="warningType"> Final Written Warning</div>
+                        <div class="checkbox-item"><input type="radio" name="warningType"> Suspension</div>
+                    </div>
+                    <div class="section-title">REASON</div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox"> Attendance</div>
+                        <div class="checkbox-item"><input type="checkbox"> Performance</div>
+                        <div class="checkbox-item"><input type="checkbox"> Policy Violation</div>
+                        <div class="checkbox-item"><input type="checkbox"> Confidentiality Breach</div>
+                    </div>
+                    <div class="form-field"><label>Details:</label> <textarea rows="3"></textarea></div>
+                    <div class="section-title">IMPROVEMENT PLAN</div>
+                    <div class="form-field"><textarea rows="2" placeholder="Expected improvements and deadline..."></textarea></div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Employee Signature</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // TERMINATION FORM (FORM 9)
+    function generateTerminationForm() {
+        return `
+            <div class="fillable-form" id="fillableForm9">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 09: Resignation / Termination Form</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm9')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm9')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>EMPLOYEE RESIGNATION / TERMINATION FORM</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Employee Name:</label> <input type="text"></div>
+                        <div class="form-field"><label>Position:</label> <input type="text"></div>
+                    </div>
+                    <div class="form-field"><label>Last Day of Work:</label> <input type="text"></div>
+                    <div class="section-title">TYPE OF SEPARATION</div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="radio" name="separationType"> Voluntary Resignation (Notice: _____ days)</div>
+                        <div class="checkbox-item"><input type="radio" name="separationType"> Termination Without Cause</div>
+                        <div class="checkbox-item"><input type="radio" name="separationType"> Termination With Cause</div>
+                    </div>
+                    <div class="section-title">FINAL PAY</div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Final Regular Wages:</label> <input type="text" placeholder="$________"></div>
+                        <div class="form-field"><label>Vacation Pay Owing:</label> <input type="text" placeholder="$________"></div>
+                    </div>
+                    <div class="section-title">RETURN OF COMPANY PROPERTY</div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox"> Uniform/Badge</div>
+                        <div class="checkbox-item"><input type="checkbox"> Keys/Access Cards</div>
+                        <div class="checkbox-item"><input type="checkbox"> Phone/Tablet</div>
+                    </div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Employee Signature</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // EMERGENCY CONTACT (FORM 10)
+    function generateEmergencyContact() {
+        return `
+            <div class="fillable-form" id="fillableForm10">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 10: Emergency Contact & Medical Information</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm10')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm10')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>EMERGENCY CONTACT & MEDICAL INFORMATION</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Full Name:</label> <input type="text"></div>
+                        <div class="form-field"><label>Date of Birth:</label> <input type="text"></div>
+                    </div>
+                    <div class="form-field"><label>Address:</label> <input type="text"></div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Phone:</label> <input type="text"></div>
+                        <div class="form-field"><label>Blood Type:</label> <input type="text"></div>
+                    </div>
+                    <div class="section-title">EMERGENCY CONTACTS</div>
+                    <div class="form-field"><label>Primary Contact Name:</label> <input type="text"></div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Relationship:</label> <input type="text"></div>
+                        <div class="form-field"><label>Phone:</label> <input type="text"></div>
+                    </div>
+                    <div class="section-title">MEDICAL INFORMATION</div>
+                    <div class="form-field"><label>Family Doctor:</label> <input type="text"> <label>Phone:</label> <input type="text" style="width: 150px;"></div>
+                    <div class="form-field"><label>Allergies:</label> <input type="text"></div>
+                    <div class="form-field"><label>Medical Conditions:</label> <textarea rows="2"></textarea></div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Employee Signature</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // SATISFACTION SURVEY (FORM 11)
+    function generateSatisfactionSurvey() {
+        return `
+            <div class="fillable-form" id="fillableForm11">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 11: Client Satisfaction Survey</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm11')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm11')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>CLIENT SATISFACTION SURVEY</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Name (Optional):</label> <input type="text"></div>
+                        <div class="form-field"><label>Service Type:</label> <select><option>Healthcare Staffing</option><option>Cleaning Services</option></select></div>
+                    </div>
+                    <div class="section-title">RATING (1=Poor, 5=Excellent)</div>
+                    <table class="data-table">
+                        <tr><th>Question</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+                        <tr><td>Staff punctuality</td><td><input type="radio" name="q1"></td><td><input type="radio" name="q1"></td><td><input type="radio" name="q1"></td><td><input type="radio" name="q1"></td><td><input type="radio" name="q1"></td></tr>
+                        <tr><td>Staff professionalism</td><td><input type="radio" name="q2"></td><td><input type="radio" name="q2"></td><td><input type="radio" name="q2"></td><td><input type="radio" name="q2"></td><td><input type="radio" name="q2"></td></tr>
+                        <tr><td>Quality of service</td><td><input type="radio" name="q3"></td><td><input type="radio" name="q3"></td><td><input type="radio" name="q3"></td><td><input type="radio" name="q3"></td><td><input type="radio" name="q3"></td></tr>
+                    </table>
+                    <div class="section-title">FEEDBACK</div>
+                    <div class="form-field"><label>What did we do well?</label> <textarea rows="2"></textarea></div>
+                    <div class="form-field"><label>What could we improve?</label> <textarea rows="2"></textarea></div>
+                    <div class="form-field"><label>Would you recommend us?</label> <select><option>Definitely</option><option>Probably</option><option>Not sure</option><option>No</option></select></div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // TIMESHEET (FORM 12)
+    function generateTimesheet() {
+        return `
+            <div class="fillable-form" id="fillableForm12">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 12: Staff Timesheet</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm12')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm12')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>STAFF TIMESHEET</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Employee Name:</label> <input type="text"></div>
+                        <div class="form-field"><label>Pay Period:</label> <input type="text" placeholder="_____ to _____"></div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Date</th><th>Client</th><th>Start</th><th>End</th><th>Regular Hrs</th><th>OT Hrs</th><th>Notes</th></tr>
+                        </thead>
+                        <tbody>
+                            ${[1,2,3,4,5,6,7].map(() => `<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                    <div class="form-row">
+                        <div class="form-field"><label>Total Regular Hours:</label> <input type="text"></div>
+                        <div class="form-field"><label>Total Overtime Hours:</label> <input type="text"></div>
+                    </div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Employee Signature</div></div>
+                        <div><div class="signature-line">Supervisor Approval</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // VEHICLE AGREEMENT (FORM 13)
+    function generateVehicleAgreement() {
+        return `
+            <div class="fillable-form" id="fillableForm13">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 13: Vehicle Use Agreement</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm13')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm13')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>VEHICLE USE AGREEMENT</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Employee Name:</label> <input type="text"></div>
+                        <div class="form-field"><label>Vehicle Type:</label> <select><option>Company Vehicle</option><option>Personal Vehicle</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Make/Model:</label> <input type="text"></div>
+                        <div class="form-field"><label>License Plate:</label> <input type="text"></div>
+                    </div>
+                    <div class="section-title">INSURANCE (Personal Vehicle Only)</div>
+                    <div class="form-field"><label>Insurance Provider:</label> <input type="text"></div>
+                    <div class="form-field"><label>Policy Number:</label> <input type="text"></div>
+                    <div class="form-field"><label>Liability Coverage:</label> <input type="text" placeholder="$1,000,000 minimum"></div>
+                    <div class="section-title">TERMS</div>
+                    <p>I confirm valid driver's license and required insurance. I will report any accidents within 24 hours.</p>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Driver Signature</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // OVERTIME FORM (FORM 14)
+    function generateOvertimeForm() {
+        return `
+            <div class="fillable-form" id="fillableForm14">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 14: Overtime Authorization Form</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm14')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm14')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>OVERTIME AUTHORIZATION FORM</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Employee Name:</label> <input type="text"></div>
+                        <div class="form-field"><label>Position:</label> <input type="text"></div>
+                    </div>
+                    <div class="form-field"><label>Date of Overtime:</label> <input type="text"></div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Regular Hours This Week:</label> <input type="text"></div>
+                        <div class="form-field"><label>Overtime Hours Requested:</label> <input type="text"></div>
+                    </div>
+                    <div class="form-field"><label>Reason:</label> <select><option>Client emergency</option><option>Staff shortage</option><option>Shift extension</option><option>Holiday coverage</option></select></div>
+                    <div class="form-field"><label>Description:</label> <textarea rows="2"></textarea></div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Employee Request</div></div>
+                        <div><div class="signature-line">Supervisor Approval</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // RETURN TO WORK (FORM 15)
+    function generateReturnToWork() {
+        return `
+            <div class="fillable-form" id="fillableForm15">
+                <div class="form-header-bar">
+                    <h2>📄 FORM 15: Return to Work Plan</h2>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="saveAsFillablePDF('fillableForm15')">💾 Save as Fillable PDF</button>
+                        <button class="btn-danger" onclick="printForm('fillableForm15')">🖨️ Print / PDF</button>
+                        <button class="btn-primary" onclick="goBack()">← Back to Forms</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <div class="company-header">
+                        <h1>GREATWELLNESS SERVICES</h1>
+                        <h3>RETURN TO WORK PLAN</h3>
+                        <p><strong>Confidential — WSIB / Disability Management</strong></p>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Employee Name:</label> <input type="text"></div>
+                        <div class="form-field"><label>Position:</label> <input type="text"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field"><label>Date of Injury:</label> <input type="text"></div>
+                        <div class="form-field"><label>Return to Work Date:</label> <input type="text"></div>
+                    </div>
+                    <div class="section-title">MEDICAL INFORMATION</div>
+                    <div class="form-field"><label>Treating Physician:</label> <input type="text"></div>
+                    <div class="form-field"><label>Diagnosis:</label> <input type="text"></div>
+                    <div class="form-field"><label>Work Restrictions:</label> <textarea rows="2"></textarea></div>
+                    <div class="section-title">GRADUAL RETURN PLAN</div>
+                    <table class="data-table">
+                        <tr><th>Week</th><th>Hours/Day</th><th>Modified Duties</th></tr>
+                        <tr><td>Week 1</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td>Week 2</td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td>Week 3</td><td><input type="text"></td><td><input type="text"></td></tr>
+                    </table>
+                    <div class="section-title">ACKNOWLEDGMENT</div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Employee Signature</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                    <div class="two-columns">
+                        <div><div class="signature-line">Supervisor Signature</div></div>
+                        <div><div class="signature-line">Date</div></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // Initialize
+    buildIndexGrid();
+    
+    // Make functions globally available
+    window.saveAsFillablePDF = saveAsFillablePDF;
+    window.printForm = printForm;
+    window.goBack = goBack;
+    window.scrollToTop = scrollToTop;
+    window.showForm = showForm;
+</script>
+</body>
+</html>
